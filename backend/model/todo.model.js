@@ -4,7 +4,7 @@ const todoSchema = new mongoose.Schema(
   {
     userId: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: "User", // agar tumhara User model hai
+      ref: "User", // ===== agar tumhara User model hai ===========
       required: true,
     },
     title: {
@@ -21,7 +21,7 @@ const todoSchema = new mongoose.Schema(
     },
   },
   {
-    timestamps: true, // ✅ createdAt & updatedAt auto banega
+    timestamps: true, //========= createdAt & updatedAt auto banega ============
   }
 );
 

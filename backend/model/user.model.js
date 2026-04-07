@@ -15,7 +15,6 @@ const userSchema = new mongoose.Schema(
       unique: true,
       trim: true,
       lowercase: true,
-      
     },
     password: {
       type: String,
@@ -23,9 +22,15 @@ const userSchema = new mongoose.Schema(
       minlength: 6,
     },
     image: {
-  type: String,
-  required: true,},
+      type: String,
+      required: true,
+    },
 
+    role: {
+      type: String,
+      enum: ["user", "admin"],
+      default: "user",
+    },
   },
   {
     timestamps: true,

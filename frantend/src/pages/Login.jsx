@@ -37,39 +37,51 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
+    <div className="min-h-screen flex items-center justify-center bg-[#000000] text-white p-6">
+      
       <form
         onSubmit={handleSubmit}
-        className="bg-white p-8 rounded shadow-md w-full max-w-md"
+        className="w-full max-w-md bg-[#1a1a1a] p-8 rounded-2xl shadow-2xl"
       >
-        <h2 className="text-2xl font-bold mb-6 text-center">Login</h2>
-        {error && <p className="text-red-500 mb-4">{error}</p>}
+        <h2 className="text-2xl font-bold mb-6 text-center tracking-wide">
+          Login
+        </h2>
+
+        {error && (
+          <p className="text-red-400 mb-4 text-center text-sm">
+            {error}
+          </p>
+        )}
+
         <input
           type="email"
           name="email"
           placeholder="Email"
           value={form.email}
           onChange={handleChange}
-          className="w-full mb-4 p-2 border rounded"
+          className="w-full mb-4 p-3 bg-black border border-gray-800 rounded-lg text-white focus:outline-none focus:border-[#00ffcc]"
         />
+
         <input
           type="password"
           name="password"
           placeholder="Password"
           value={form.password}
           onChange={handleChange}
-          className="w-full mb-6 p-2 border rounded"
+          className="w-full mb-6 p-3 bg-black border border-gray-800 rounded-lg text-white focus:outline-none focus:border-[#00ffcc]"
         />
+
         <button
           type="submit"
-          className="w-full bg-blue-500 text-white py-2 rounded hover:bg-blue-600"
+          className="w-full py-3 text-sm font-bold bg-[#00ffcc] text-black rounded-full hover:bg-[#00d4aa] transition-colors uppercase tracking-widest"
         >
           Login
         </button>
-        <p className="mt-4 text-center">
+
+        <p className="mt-5 text-center text-sm text-gray-400">
           Don't have account?{" "}
           <span
-            className="text-blue-500 cursor-pointer"
+            className="text-[#00ffcc] cursor-pointer hover:underline"
             onClick={() => navigate("/")}
           >
             Register

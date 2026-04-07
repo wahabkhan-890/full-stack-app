@@ -104,10 +104,12 @@ const loginUser = async (req, res) => {
       return res.status(401).json({ message: "User not matched" });
     }
 
+    // ================ UPDATED PAYLOAD =================
     const payload = {
       id: findUser._id,
       name: findUser.name,
       email: findUser.email,
+      role: findUser.role || "user",
     };
 
     const token = jwt.sign(payload, SECRET, { expiresIn: "2h" });
@@ -122,31 +124,31 @@ const loginUser = async (req, res) => {
     res.status(500).json({ message: "Internal server error" });
   }
 };
-const logoutUser = (req,res)=>{
+
+// LOGOUT
+const logoutUser = async (req, res) => {
   try {
     const authHeader = req.headers.authorization;
-    if(!authHeader){
-      res.status(400).json({
-        message:"No Token Provide"
-      })
+
+    if (!authHeader) {
+      return res.status(400).json({
+        message: "No Token Provided",
+      });
     }
+
     const token = authHeader.split(" ")[1];
 
-    redisClient.setEx(
-      token,3600,"blacklisted"
-    );
+    await redisClient.setEx(token, 3600, "blacklisted");
+
     res.json({
-      message:"Logged out successfully"
-    })
+      message: "Logged out successfully",
+    });
+
   } catch (error) {
     res.status(500).json({
-      message:"Server error"
-    })
-    
+      message: "Server error",
+    });
   }
-
-
-
 };
 // Delete a User
 // Delete a User along with their todos

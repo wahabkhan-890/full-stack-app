@@ -8,7 +8,6 @@ const Dashboard = () => {
 
   const token = localStorage.getItem("token");
 
-  // Fetch all users
   const fetchUsers = async () => {
     try {
       const res = await fetch("http://localhost:5000/api/users", {
@@ -34,7 +33,6 @@ const Dashboard = () => {
     fetchUsers();
   }, [navigate, token]);
 
-  // Logout
   const handleLogout = async () => {
     await fetch("http://localhost:5000/api/auth/logout", {
       method: "POST",
@@ -44,11 +42,10 @@ const Dashboard = () => {
     navigate("/login");
   };
 
-  // Delete User
   const handleDeleteUser = async (id) => {
     if (!window.confirm("Are you sure you want to delete this user and all todos?")) return;
     try {
-      const res = await fetch(`http://localhost:5000/api/users/${id}`, {
+      const res = await fetch(`http://localhost:5000/api/auth/delete/${id}`, {
         method: "DELETE",
         headers: { Authorization: `Bearer ${token}` },
       });
@@ -58,84 +55,91 @@ const Dashboard = () => {
     }
   };
 
-  // Go To Todos
   const handleGoToTodos = (id) => {
     navigate(`/todo/${id}`);
   };
 
   return (
-    <div className="min-h-screen bg-[#f3f4f6] p-6 md:p-10 font-sans">
-      {/* Main Container */}
-      <div className="max-w-6xl mx-auto bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+    <div className="min-h-screen bg-gradient-to-br from-black via-[#0f172a] to-black p-6 md:p-10 font-sans text-white">
+      
+      <div className="max-w-6xl mx-auto bg-[#0a0a0a]/90 backdrop-blur-xl rounded-3xl shadow-2xl border border-gray-800 overflow-hidden">
         
-        {/* Header Section */}
-        <div className="px-8 py-5 border-b border-gray-100 flex justify-between items-center bg-white">
+        {/* Header */}
+        <div className="px-6 py-6 flex justify-between items-center bg-[#0a0a0a]/80 border-b border-gray-800">
           <div>
-            <h2 className="text-xl font-bold text-gray-900">User Management</h2>
-            <p className="text-sm text-gray-500">Manage your team and their tasks</p>
+            <h2 className="text-2xl font-bold tracking-wide">User Management</h2>
+            <p className="text-sm text-gray-400">Manage your team and their tasks</p>
           </div>
+
           <button
             onClick={handleLogout}
-            className="text-sm font-medium text-gray-600 hover:text-red-600 border border-gray-300 px-4 py-2 rounded-md hover:bg-red-50 transition-all"
+            className="text-xs font-semibold text-white border border-gray-700 px-5 py-2 rounded-full hover:bg-red-600 hover:border-red-600 transition-all uppercase tracking-widest shadow-md"
           >
             Logout
           </button>
         </div>
 
         {error && (
-          <div className="m-6 p-3 bg-red-50 border border-red-200 text-red-600 rounded-lg text-center text-sm">
+          <div className="m-6 p-4 bg-red-900/20 border border-red-800 text-red-400 rounded-xl text-center text-sm shadow-md">
             {error}
           </div>
         )}
 
-        {/* User Content Area */}
-        <div className="p-8">
+        {/* Users */}
+        <div className="p-6">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            
             {users.length === 0 ? (
-              <p className="col-span-full text-center py-10 text-gray-400">No users found.</p>
+              <p className="col-span-full text-center py-10 text-gray-500 text-sm">
+                No users found.
+              </p>
             ) : (
               users.map((user) => (
                 <div
                   key={user._id}
-                  className="flex flex-col items-center p-6 border border-gray-200 rounded-lg hover:border-blue-300 hover:shadow-md transition-all bg-white"
+                  className="group flex flex-col items-center p-8 rounded-3xl bg-gradient-to-br from-[#111] to-[#0a0a0a] border border-gray-800 shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300"
                 >
-                  {/* User Profile Image */}
+                  
+                  {/* Avatar */}
                   <img
                     src={user.image || "https://via.placeholder.com/100"}
                     alt={user.name}
-                    className="w-20 h-20 rounded-full object-cover border border-gray-100 mb-4"
+                    className="w-20 h-20 rounded-full object-cover border-4 border-[#111] shadow-lg mb-4 group-hover:scale-105 transition-transform"
                   />
 
-                  {/* User Info */}
-                  <div className="text-center mb-4">
-                    <h3 className="font-bold text-gray-800">{user.name}</h3>
-                    <p className="text-xs text-gray-500">{user.email}</p>
-                    <span className="text-[10px] bg-blue-50 text-blue-600 px-2 py-0.5 rounded-full font-bold uppercase mt-1 inline-block">
-                      Team
-                    </span>
+                  {/* Info */}
+                  <div className="text-center mb-6">
+                    <h3 className="text-lg font-bold tracking-tight">
+                      {user.name}
+                    </h3>
+                    <p className="text-xs text-gray-400 mt-1">
+                      {user.email}
+                    </p>
                   </div>
 
-                  {/* Action Buttons */}
-                  <div className="flex gap-2">
+                  {/* Buttons */}
+                  <div className="flex flex-col w-full gap-3">
+                    
                     <button
                       onClick={() => handleGoToTodos(user._id)}
-                      className="px-4 py-2 text-xs font-semibold border border-gray-300 rounded-md hover:bg-gray-50 text-gray-700 transition-colors"
+                      className="w-full py-3 text-sm font-bold bg-gradient-to-r from-[#00ffcc] to-[#00d4aa] text-black rounded-full hover:scale-[1.02] transition-all uppercase tracking-widest shadow-md"
                     >
                       View Todos
                     </button>
+
                     <button
                       onClick={() => handleDeleteUser(user._id)}
-                      className="p-2 bg-red-50 text-red-500 border border-red-100 rounded-md hover:bg-red-200 transition-colors"
-                      title="Delete User"
+                      className="w-full py-2 text-[10px] text-gray-500 hover:text-red-500 transition-colors uppercase font-bold tracking-tight"
                     >
-                      <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                      </svg>
+                      Remove User
                     </button>
+
                   </div>
+
                 </div>
               ))
             )}
+
           </div>
         </div>
       </div>

@@ -1,7 +1,7 @@
 const express = require("express");
 const userTodo = require("../model/todo.model");
 
-// Create Todo
+// ===============Create Todo =================
 const createTodo = async (req, res) => {
   try {
     const { title, description } = req.body;
@@ -23,7 +23,7 @@ const createTodo = async (req, res) => {
   }
 };
 
-// Get all Todos 
+//=============== Get all Todos ===============
 const getTodo = async (req, res) => {
   try {
     const todos = await userTodo.find({ userId: req.userId }).sort({ createdAt: -1 });
@@ -40,7 +40,7 @@ const getTodo = async (req, res) => {
   }
 };
 
-//  Delete a Todo
+//==================  Delete a Todo ====================
 const deleteTodo = async (req, res) => {
   try {
     const id = req.params.id;
@@ -59,7 +59,7 @@ const deleteTodo = async (req, res) => {
   }
 };
 
-//  Update a Todo
+// =================== Update a Todo ====================
 const update = async (req, res) => {
   try {
     const id = req.params.id;
@@ -86,11 +86,12 @@ const update = async (req, res) => {
     res.status(500).json({ message: "Internal server error" });
   }
 };
+//================= get todo bu user ========================
 const getTodosByUser = async (req, res) => {
   try {
     const userId = req.params.userId;
 
-     const todos = await userTodo.find({ userId: userId }); // ✅ FIXED
+     const todos = await userTodo.find({ userId: userId });
 
     res.status(200).json({ todos });
   } catch (err) {

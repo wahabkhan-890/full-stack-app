@@ -6,7 +6,7 @@ const jwt = require("jsonwebtoken");
 
 const SECRET = process.env.SECRET;
 
-//  ADD (only safety check)
+// =============== ADD (only safety check)====================
 if (!SECRET) {
   console.log("JWT SECRET missing in .env");
   process.exit(1);
@@ -27,7 +27,7 @@ const verifyToken =async (req, res, next) => {
 
     }
 
-    // Token extraction
+    //============== Token extraction ====================
     const token = authHeader.split(" ")[1];
 
     if (!token) {
@@ -37,7 +37,7 @@ const verifyToken =async (req, res, next) => {
       });
     }
 
-    // Token verification
+    //================ Token verification ====================
     const decoded = jwt.verify(token, SECRET);
     const isBlacklisted = await redisClient.get(token);
     console.log("BLACKLIST CHECK:", isBlacklisted);
@@ -48,20 +48,21 @@ const verifyToken =async (req, res, next) => {
       })
     }
 
-    // Save payload
+    //========= Save payload ===============
     req.user = decoded;
 
-    // Extract userId
+    //========== Extract userId =============
     req.userId = decoded.id;
 
-    if (!req.userId) {
-      return res.status(401).json({
-        isSuccess: false,
-        message: "Invalid token: No user ID found",
-      });
+     if (req.params.userId) {
+      if (req.user.role !== "admin" && req.params.userId !== req.userId) {
+        return res.status(403).json({
+          message: "Access denied: Only admin can view others todos",
+        });
+      }
     }
 
-    next(); // go next controller
+    next(); // =========== go next controller ===================
 
   } catch (error) {
 

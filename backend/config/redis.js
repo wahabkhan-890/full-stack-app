@@ -1,5 +1,5 @@
 // backend/config/redis.js
-const { createClient } = require("redis"); // ✅ only import createClient
+const { createClient } = require("redis"); // only import createClient
 
 const redisClient = createClient({
   socket: {

@@ -8,17 +8,13 @@ const {
   getTodo,
   deleteTodo,
   update,
-  getTodosByUser, // ✅ added
+  getTodosByUser, 
 } = require("../controller/todoController");
 
 router.use(verifyToken);
-
 router.post("/", createTodo);
 router.get("/", getTodo);
-
-// ✅ THIS WAS MISSING
 router.get("/user/:userId", getTodosByUser);
-
 router.patch("/:id", update);
 router.delete("/:id", deleteTodo);
 
